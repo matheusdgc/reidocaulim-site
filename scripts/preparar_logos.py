@@ -33,6 +33,8 @@ RASTER = {
     "novas/embraupec.png": "embraupec",
     "novas/mariboi.webp": "mariboi",
     "novas/neto.webp": "neto-mococa",
+    "novas/pluma.png": "pluma-agroavicola",
+    "novas/frango-maringa.png": "frango-maringa",
     "novas/agility.jpg": "grupo-agility",
     "novas/alvax.webp": "alvax",
     "novas/transcolima.webp": "transcolima",
@@ -47,6 +49,8 @@ TROUW = ("originais-web/trouw-logo.svg", "trouw-nutrition", {
     "rgb(var(--brand__color--white))": "#003C71",
     "rgb(var(--brand__color--secondary))": "#B7BF10",
 })
+# SVGs que já trazem as cores fixas: copiados como estão
+SVG_PRONTOS = {"originais-web/nutreco.svg": "nutreco"}
 
 
 def para_rgb_branco(im):
@@ -136,6 +140,10 @@ def main():
         svg = svg.replace("<svg ", f'<svg width="{m.group(1)}" height="{m.group(2)}" ', 1)
     (DESTINO / f"{nome}.svg").write_text(svg, encoding="utf-8")
     print(f"{nome}.svg copiado com cores fixas")
+
+    for origem, nome in SVG_PRONTOS.items():
+        (DESTINO / f"{nome}.svg").write_text((ORIGEM / origem).read_text(encoding="utf-8"), encoding="utf-8")
+        print(f"{nome}.svg copiado")
 
 
 if __name__ == "__main__":
